@@ -123,6 +123,19 @@
 
     
     
+            <h2>Constants</h2>
+
+            <table class="table table-condensed">
+                    <tr>
+                <td>PATH</td>
+                <td class="last">
+                    <p><em>No `.js` extension: the nginx config Flarum ships serves `*.js` from
+disk without falling back to index.php.</em></p>
+                    <p></p>
+                </td>
+            </tr>
+            </table>
+
     
     
             <h2>Methods</h2>
@@ -133,13 +146,30 @@
                     static&nbsp;string|null
                 </div>
                 <div class="col-md-6 type">
-                    <a href="#method_publicUrl">publicUrl</a>(    <a href="https://laravel.com/api//Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a> $filesystemFactory)
+                    <a href="#method_url">url</a>(    <a href="../../Flarum/Foundation/Config.html"><abbr title="Flarum\Foundation\Config">Config</abbr></a> $config)
         
-                                            <p>Resolve the public URL of the published xslt-polyfill bundle, if it
-can be served by the configured assets disk.</p>                </div>
+                                            <p class="no-description">No description</p>
+                                    </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L27" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L26" target="_blank" rel="noopener noreferrer">
+        <img src="../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;string|null
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_publicUrl">publicUrl</a>(    <a href="https://laravel.com/api/8.x/Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a> $filesystemFactory)
+        <small><sup><span class="label label-danger">deprecated</span></sup></small>
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L47" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -155,7 +185,7 @@ can be served by the configured assets disk.</p>                </div>
                                             <p>Locate the vendored xslt-polyfill bundle inside core&#039;s js/dist.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L52" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L62" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -168,12 +198,11 @@ can be served by the configured assets disk.</p>                </div>
                 <div class="col-md-6 type">
                     <a href="#method_version">version</a>()
         
-                                            <p>Read the polyfill version from its package.json, used as a cache-bust
-query string on the published URL so browsers pick up new versions
-without waiting for heuristic revalidation.</p>                </div>
+                                            <p>Read the polyfill version from its package.json. It is the cache key
+in url() and the ETag ServeXsltPolyfill sends.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L70" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L79" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -186,30 +215,75 @@ without waiting for heuristic revalidation.</p>                </div>
 
             <div id="method-details">
                     <div class="method-item">
-                    <h3 id="method_publicUrl">
+                    <h3 id="method_url">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L27" target="_blank" rel="noopener noreferrer">
-            line 27
+                        at         <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L26" target="_blank" rel="noopener noreferrer">
+            line 26
         </a>
         </div>
         <code>        static            string|null
-    <strong>publicUrl</strong>(    <a href="https://laravel.com/api//Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a> $filesystemFactory)
+    <strong>url</strong>(    <a href="../../Flarum/Foundation/Config.html"><abbr title="Flarum\Foundation\Config">Config</abbr></a> $config)
         </code>
     </h3>
     <div class="details">
             
     
 
-                    <div class="method-description">
-                                    <p>Resolve the public URL of the published xslt-polyfill bundle, if it
-can be served by the configured assets disk.</p>                    <p>Returns null when the disk has no public URL (e.g. an in-memory test
-disk), in which case callers should skip the polyfill entirely.</p>                            </div>
                 <div class="tags">
                             <h4>Parameters</h4>
 
                     <table class="table table-condensed">
                     <tr>
-                <td>    <a href="https://laravel.com/api//Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a></td>
+                <td>    <a href="../../Flarum/Foundation/Config.html"><abbr title="Flarum\Foundation\Config">Config</abbr></a></td>
+                <td>$config</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_publicUrl">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L47" target="_blank" rel="noopener noreferrer">
+            line 47
+        </a>
+        </div>
+        <code>        static            string|null
+    <strong>publicUrl</strong>(    <a href="https://laravel.com/api/8.x/Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a> $filesystemFactory)
+        <small><sup><span class="label label-danger">deprecated</span></sup></small></code>
+    </h3>
+    <div class="details">
+            
+            <p>
+                <small><sup><span class="label label-danger">deprecated</span></sup></small>
+                            <tr>
+                    <td>since</td>
+                    <td>1.8.23, use url(). The polyfill is no longer published to the assets disk.</td>
+                </tr>
+                    </p>
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://laravel.com/api/8.x/Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a></td>
                 <td>$filesystemFactory</td>
                 <td></td>
             </tr>
@@ -234,8 +308,8 @@ disk), in which case callers should skip the polyfill entirely.</p>             
                     <div class="method-item">
                     <h3 id="method_findSource">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L52" target="_blank" rel="noopener noreferrer">
-            line 52
+                        at         <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L62" target="_blank" rel="noopener noreferrer">
+            line 62
         </a>
         </div>
         <code>        static            string|null
@@ -271,8 +345,8 @@ never need to run yarn themselves.</p>                            </div>
                     <div class="method-item">
                     <h3 id="method_version">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L70" target="_blank" rel="noopener noreferrer">
-            line 70
+                        at         <a href="https://github.com/flarum/framework/blob/1.x/framework/core/src/Formatter/XsltPolyfill.php#L79" target="_blank" rel="noopener noreferrer">
+            line 79
         </a>
         </div>
         <code>        static            string|null
@@ -284,9 +358,8 @@ never need to run yarn themselves.</p>                            </div>
     
 
                     <div class="method-description">
-                                    <p>Read the polyfill version from its package.json, used as a cache-bust
-query string on the published URL so browsers pick up new versions
-without waiting for heuristic revalidation.</p>                                                </div>
+                                    <p>Read the polyfill version from its package.json. It is the cache key
+in url() and the ETag ServeXsltPolyfill sends.</p>                                                </div>
                 <div class="tags">
             
                             <h4>Return Value</h4>

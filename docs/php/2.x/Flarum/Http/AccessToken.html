@@ -60,7 +60,7 @@
                             data-version="v1.7.1" >v1.7.1</option>
                                             <option
                             value="/index.html"
-                            data-version="v1.8.22" >v1.8.22</option>
+                            data-version="v1.8.23" >v1.8.23</option>
                                             <option
                             value="/index.html"
                             data-version="v2.0.2" >v2.0.2</option>
@@ -237,12 +237,13 @@ will update the attribute on the DB. Measured in seconds.</em></p>
             </tr>
                     <tr>
                 <td class="type" id="property_castsCache">
-                    static                    protected                                            <abbr title="Flarum\Database\array&lt;class-string, array&lt;string, string&gt;&gt;">array&lt;class-string, array&lt;string, string&gt;&gt;</abbr>
+                    static                    protected                                            <abbr title="Flarum\Database\array&lt;class-string, array{instance: array&lt;string, string&gt;, incrementing: bool, keyName: string, keyType: string, resolved: array&lt;string, string&gt;}&gt;">array&lt;class-string, array{instance: array&lt;string, string&gt;, incrementing: bool, keyName: string, keyType: string, resolved: array&lt;string, string&gt;}&gt;</abbr>
                 </td>
                 <td>$castsCache</td>
-                <td class="last">Resolved casts, keyed by model class.</td>
+                <td class="last">One index request resolved casts over 130,000 times. Reuse them only
+for identical instance casts and key settings to prevent leaks.</td>
                 <td><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#property_castsCache"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></td>
-                <td width="24px">    <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L67" target="_blank" rel="noopener noreferrer">
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L70" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 </td>
@@ -254,7 +255,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                 <td>$tableAlias</td>
                 <td class="last">An alias for the table name, used in queries.</td>
                 <td><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#property_tableAlias"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></td>
-                <td width="24px">    <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L74" target="_blank" rel="noopener noreferrer">
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L77" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 </td>
@@ -480,7 +481,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_boot"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L83" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L86" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -497,7 +498,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method___construct"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L100" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L103" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -514,7 +515,23 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_getCasts"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L115" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L118" target="_blank" rel="noopener noreferrer">
+        <img src="../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_getQueryCasts">getQueryCasts</a>()
+        
+                                            <p>Only carry query overrides to a subtype, which may declare its own casts.</p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_getQueryCasts"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L159" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -530,7 +547,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                             <p>Discard the resolved casts, so that newly registered ones are picked up.</p>                </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_flushCastsCache"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L135" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L172" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -546,7 +563,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                             <p>Register a callback to be run once after the model is saved.</p>                </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_afterSave"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L143" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L180" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -562,7 +579,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                             <p>Register a callback to be run once after the model is deleted.</p>                </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_afterDelete"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L151" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L188" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -579,7 +596,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_releaseAfterSaveCallbacks"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L159" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L196" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -596,7 +613,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_releaseAfterDeleteCallbacks"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L171" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L208" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -613,7 +630,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_newModelQuery"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L183" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L220" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -630,7 +647,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_qualifyColumn"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L195" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L232" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -647,7 +664,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_withTableAlias"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L204" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L241" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -664,7 +681,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method_newCollection"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L217" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L254" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -681,7 +698,7 @@ will update the attribute on the DB. Measured in seconds.</em></p>
                                     </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../Flarum/Database/AbstractModel.html#method___sleep"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a></small></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L223" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L260" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -942,7 +959,7 @@ anything the site has configured. Zero means it never expires.</p>              
                                             <p>Get the type-to-model map.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L294" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L295" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -958,7 +975,7 @@ anything the site has configured. Zero means it never expires.</p>              
                                             <p>Set the model for the given access token type.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L304" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L305" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -974,8 +991,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_boot">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_boot"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L83" target="_blank" rel="noopener noreferrer">
-            line 83
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L86" target="_blank" rel="noopener noreferrer">
+            line 86
         </a>
         </div>
         <code>        static            
@@ -998,8 +1015,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method___construct">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method___construct"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L100" target="_blank" rel="noopener noreferrer">
-            line 100
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L103" target="_blank" rel="noopener noreferrer">
+            line 103
         </a>
         </div>
         <code>                    
@@ -1032,8 +1049,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_getCasts">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_getCasts"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L115" target="_blank" rel="noopener noreferrer">
-            line 115
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L118" target="_blank" rel="noopener noreferrer">
+            line 118
         </a>
         </div>
         <code>                    array
@@ -1062,11 +1079,46 @@ anything the site has configured. Zero means it never expires.</p>              
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_getQueryCasts">
+        <div class="location">
+                            in <a href="../../Flarum/Database/AbstractModel.html#method_getQueryCasts"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L159" target="_blank" rel="noopener noreferrer">
+            line 159
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>getQueryCasts</strong>()
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>Only carry query overrides to a subtype, which may declare its own casts.</p>                                                </div>
+                <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_flushCastsCache">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_flushCastsCache"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L135" target="_blank" rel="noopener noreferrer">
-            line 135
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L172" target="_blank" rel="noopener noreferrer">
+            line 172
         </a>
         </div>
         <code>        static            void
@@ -1100,8 +1152,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_afterSave">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_afterSave"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L143" target="_blank" rel="noopener noreferrer">
-            line 143
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L180" target="_blank" rel="noopener noreferrer">
+            line 180
         </a>
         </div>
         <code>                    void
@@ -1145,8 +1197,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_afterDelete">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_afterDelete"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L151" target="_blank" rel="noopener noreferrer">
-            line 151
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L188" target="_blank" rel="noopener noreferrer">
+            line 188
         </a>
         </div>
         <code>                    void
@@ -1190,8 +1242,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_releaseAfterSaveCallbacks">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_releaseAfterSaveCallbacks"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L159" target="_blank" rel="noopener noreferrer">
-            line 159
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L196" target="_blank" rel="noopener noreferrer">
+            line 196
         </a>
         </div>
         <code>                    array
@@ -1223,8 +1275,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_releaseAfterDeleteCallbacks">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_releaseAfterDeleteCallbacks"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L171" target="_blank" rel="noopener noreferrer">
-            line 171
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L208" target="_blank" rel="noopener noreferrer">
+            line 208
         </a>
         </div>
         <code>                    array
@@ -1256,8 +1308,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_newModelQuery">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_newModelQuery"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L183" target="_blank" rel="noopener noreferrer">
-            line 183
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L220" target="_blank" rel="noopener noreferrer">
+            line 220
         </a>
         </div>
         <code>                    
@@ -1280,8 +1332,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_qualifyColumn">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_qualifyColumn"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L195" target="_blank" rel="noopener noreferrer">
-            line 195
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L232" target="_blank" rel="noopener noreferrer">
+            line 232
         </a>
         </div>
         <code>                    
@@ -1314,8 +1366,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_withTableAlias">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_withTableAlias"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L204" target="_blank" rel="noopener noreferrer">
-            line 204
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L241" target="_blank" rel="noopener noreferrer">
+            line 241
         </a>
         </div>
         <code>                    mixed
@@ -1357,8 +1409,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method_newCollection">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method_newCollection"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L217" target="_blank" rel="noopener noreferrer">
-            line 217
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L254" target="_blank" rel="noopener noreferrer">
+            line 254
         </a>
         </div>
         <code>                        <a href="../../Flarum/Database/Eloquent/Collection.html"><abbr title="Flarum\Database\Eloquent\Collection">Collection</abbr></a>
@@ -1400,8 +1452,8 @@ anything the site has configured. Zero means it never expires.</p>              
                     <h3 id="method___sleep">
         <div class="location">
                             in <a href="../../Flarum/Database/AbstractModel.html#method___sleep"><abbr title="Flarum\Database\AbstractModel">AbstractModel</abbr></a>
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L223" target="_blank" rel="noopener noreferrer">
-            line 223
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Database/AbstractModel.php#L260" target="_blank" rel="noopener noreferrer">
+            line 260
         </a>
         </div>
         <code>                    
@@ -2096,8 +2148,8 @@ nothing keeps the lifetime it has always had.</p>                            </d
                     <div class="method-item">
                     <h3 id="method_getModels">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L294" target="_blank" rel="noopener noreferrer">
-            line 294
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L295" target="_blank" rel="noopener noreferrer">
+            line 295
         </a>
         </div>
         <code>        static            array
@@ -2130,8 +2182,8 @@ nothing keeps the lifetime it has always had.</p>                            </d
                     <div class="method-item">
                     <h3 id="method_setModel">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L304" target="_blank" rel="noopener noreferrer">
-            line 304
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Http/AccessToken.php#L305" target="_blank" rel="noopener noreferrer">
+            line 305
         </a>
         </div>
         <code>        static            void

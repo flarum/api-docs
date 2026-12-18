@@ -173,7 +173,7 @@ information on how to use this.</p>                </div>
                                             <p>Prepare the system for unparsing. This can be used to modify the text that was parsed.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L82" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L84" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -189,7 +189,7 @@ information on how to use this.</p>                </div>
                                             <p>Prepare the system for rendering. This can be used to modify the xml that will be rendered, or to modify the renderer.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L104" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L106" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -206,7 +206,7 @@ information on how to use this.</p>                </div>
                                     </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L111" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L113" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -223,7 +223,7 @@ information on how to use this.</p>                </div>
                                     </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L134" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L136" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -240,7 +240,7 @@ information on how to use this.</p>                </div>
                                     </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L140" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L142" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -359,8 +359,8 @@ The callback should return:
                     <div class="method-item">
                     <h3 id="method_unparse">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L82" target="_blank" rel="noopener noreferrer">
-            line 82
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L84" target="_blank" rel="noopener noreferrer">
+            line 84
         </a>
         </div>
         <code>                        <a href="../../Flarum/Extend/Formatter.html"><abbr title="Flarum\Extend\Formatter">Formatter</abbr></a>
@@ -385,6 +385,8 @@ The callback should return:
 The callback can be a closure or invokable class, and should accept:
 - mixed $context
 - string $xml: The parsed text.
+- \Flarum\User\User|null $viewer: Who the text will be shown to, such as an email&#039;s recipient, or null when it is
+  the source to edit. This argument MUST either be nullable, or omitted entirely.
 
 The callback should return:
 - string $xml: The text to be unparsed.</td>
@@ -410,8 +412,8 @@ The callback should return:
                     <div class="method-item">
                     <h3 id="method_render">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L104" target="_blank" rel="noopener noreferrer">
-            line 104
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L106" target="_blank" rel="noopener noreferrer">
+            line 106
         </a>
         </div>
         <code>                        <a href="../../Flarum/Extend/Formatter.html"><abbr title="Flarum\Extend\Formatter">Formatter</abbr></a>
@@ -463,8 +465,8 @@ The callback should return:
                     <div class="method-item">
                     <h3 id="method_extend">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L111" target="_blank" rel="noopener noreferrer">
-            line 111
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L113" target="_blank" rel="noopener noreferrer">
+            line 113
         </a>
         </div>
         <code>                    void
@@ -510,8 +512,8 @@ The callback should return:
                     <div class="method-item">
                     <h3 id="method_onEnable">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L134" target="_blank" rel="noopener noreferrer">
-            line 134
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L136" target="_blank" rel="noopener noreferrer">
+            line 136
         </a>
         </div>
         <code>                    void
@@ -557,8 +559,8 @@ The callback should return:
                     <div class="method-item">
                     <h3 id="method_onDisable">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L140" target="_blank" rel="noopener noreferrer">
-            line 140
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Formatter.php#L142" target="_blank" rel="noopener noreferrer">
+            line 142
         </a>
         </div>
         <code>                    void

@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="index, follow, all" />
+    <title>Flarum\Forum\Branding\ThemeImages | Flarum API</title>
+
+            <link rel="stylesheet" type="text/css" href="../../../assets/app.min.css">
+        <script src="../../../assets/app.min.js"></script>
+        <script src="../../../sami.js"></script>
+        <meta name="MobileOptimized" content="width">
+        <meta name="HandheldFriendly" content="true">
+        <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    
+    
+    </head>
+
+    <body id="class" data-name="class:Flarum_Forum_Branding_ThemeImages" data-root-path="../../../" data-search-index-url="../../../doctum-search.json">
+            <div id="content">
+            <nav id="flarum-header" class="navbar navbar-expand-lg">
+        <h1 class="flarum-title navbar-brand"></h1>
+
+        
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+                <li class="nav-item"><a class="nav-link" href="https://flarum.org">Flarum</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://discuss.flarum.org">Forum</a></li>
+                <li class="nav-item active"><a class="nav-link" href="../../..//">PHP</a></li>
+                <li class="nav-item"><a class="nav-link" href="/js">JS</a></li>
+                <li class="nav-item"><a class="nav-link icon icon-github-circled" target="_blank" href="https://github.com/flarum/framework"></a></li>
+            </ul>
+        </div>
+    </nav>
+
+        <div>
+            <div id="left-column">
+                    <div id="control-panel">
+                    <form action="#" method="GET">
+                <select id="version-switcher" class="form-control" name="version">
+                                            <option
+                            value="/index.html"
+                            data-version="1.x" >1.x</option>
+                                            <option
+                            value="/index.html"
+                            data-version="2.x" >2.x</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.3.1" >v1.3.1</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.4.0" >v1.4.0</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.5.0" >v1.5.0</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.6.3" >v1.6.3</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.7.1" >v1.7.1</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.8.23" >v1.8.23</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v2.0.2" >v2.0.2</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v2.1.0" selected>v2.1.0</option>
+                                    </select>
+            </form>
+                <script>
+            $('option[data-version="'+window.projectVersion+'"]').prop('selected', true);
+        </script>
+
+        <form id="search-form" action="../../../search.html" method="GET">
+            <span class="icon icon-search"></span>
+            <input name="search"
+                   id="doctum-search-auto-complete"
+                   class="typeahead form-control"
+                   type="search"
+                   placeholder="Search"
+                   spellcheck="false"
+                   autocorrect="off"
+                   autocomplete="off"
+                   autocapitalize="off">
+            <div class="auto-complete-results" id="auto-complete-results"></div>
+        </form>
+    </div>
+
+                    <div id="api-tree"></div>
+
+            </div>
+            <div id="right-column">
+                    <nav id="site-nav" class="navbar navbar-expand" role="navigation">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item"><a class="nav-link" href="../../../classes.html">Classes</a></li>
+
+                        <li class="nav-item"><a class="nav-link" href="../../../namespaces.html">Namespaces</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../../../interfaces.html">Interfaces</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../../traits.html">Traits</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../../doc-index.html">Index</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../../search.html">Search</a></li>
+        </ul>
+    </nav>
+
+                <div id="page-content">
+                    
+    <div class="page-header">
+        <h1>
+            ThemeImages
+                
+            &nbsp;
+                <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="30" />
+    </a>
+
+        </h1>
+    </div>
+
+    <p>    class        
+    <strong>ThemeImages</strong></p>
+
+        
+    
+
+            <div class="description">
+            <p>The logos and icons a theme sets with the Theme extender.</p>            <p>Each is drawn into the assets directory the way an upload would be, and
+drawn again when its file's contents or its options change, or when its
+files are found missing after the cache is cleared. A file is only read
+again when its size or modification time changes. What was drawn is kept
+in a setting, so clearing the cache doesn't otherwise draw it again.
+
+While a theme sets an image, the setting an upload of it is kept in holds
+the drawn file instead, when that is the kind of file an upload would be.
+The upload is put back when the theme stops setting the image.
+
+Files an image no longer uses are kept for 30 days, for pages and emails
+that still show them, and taken back if the image returns to them.</p>                    </div>
+    
+    
+            <h2>Constants</h2>
+
+            <table class="table table-condensed">
+                    <tr>
+                <td>STATE_KEY</td>
+                <td class="last">
+                    <p><em></em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>VERSION</td>
+                <td class="last">
+                    <p><em>Raise to draw every theme image again, after changing how they are drawn.</em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>KEEP_RETIRED_FOR</td>
+                <td class="last">
+                    <p><em>How long, in seconds, the files an image no longer uses are kept.</em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>SETTINGS</td>
+                <td class="last">
+                    <p><em>image =&gt; [setting =&gt; the drawn file it holds].</em></p>
+                    <p></p>
+                </td>
+            </tr>
+            </table>
+
+    
+            <h2>Properties</h2>
+
+            <table class="table table-condensed">
+                    <tr>
+                <td class="type" id="property_assets">
+                                        protected                                            <a href="https://laravel.com/api//Illuminate/Contracts/Filesystem/Cloud.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Cloud">Cloud</abbr></a>
+                </td>
+                <td>$assets</td>
+                <td class="last"></td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L68" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_state">
+                                        protected                                            <abbr title="Flarum\Forum\Branding\array&lt;string, array{signature: string, paths: array&lt;string, string&gt;, email_size?: string, replaced?: array&lt;string, mixed&gt;}&gt;">array&lt;string, array{signature: string, paths: array&lt;string, string&gt;, email_size?: string, replaced?: array&lt;string, mixed&gt;}&gt;</abbr>|null
+                </td>
+                <td>$state</td>
+                <td class="last">What was drawn, checked once per request.</td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L75" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_config">
+                                        protected                                            <abbr title="Flarum\Forum\Branding\array&lt;string, array{file: string, svg?: string">array&lt;string, array{file: string, svg?: string</abbr>|    <abbr title="Flarum\Forum\Branding\null, background?: string">null, background?: string</abbr>|    <abbr title="Flarum\Forum\Branding\null, landscape?: string">null, landscape?: string</abbr>|    <abbr title="Flarum\Forum\Branding\null, owner?: string">null, owner?: string</abbr>|    <abbr title="Flarum\Forum\Branding\null}&gt;">null}&gt;</abbr>|null
+                </td>
+                <td>$config</td>
+                <td class="last"></td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L80" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+            </table>
+
+    
+            <h2>Methods</h2>
+
+            <div class="container-fluid underlined">
+                    <div class="row">
+                <div class="col-md-2 type">
+                    
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method___construct">__construct</a>(    <a href="https://laravel.com/api//Illuminate/Contracts/Container/Container.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Container\Container">Container</abbr></a> $container,     <a href="../../../Flarum/Settings/SettingsRepositoryInterface.html"><abbr title="Flarum\Settings\SettingsRepositoryInterface">SettingsRepositoryInterface</abbr></a> $settings,     <a href="https://laravel.com/api//Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a> $filesystemFactory)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L82" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_has">has</a>(string $image)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L90" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_owners">owners</a>()
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L100" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_urls">urls</a>(string $image)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L108" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_paths">paths</a>(string $image)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L116" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array|null
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_email">email</a>(string $image)
+        
+                                            <p>The email copy of a theme image, as EmailLogo resolves it.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L126" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string|null
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_backgroundOf">backgroundOf</a>(string $image)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L137" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_assertNotSet">assertNotSet</a>(string $image, string $field)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L142" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_sync">sync</a>()
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L161" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_drawOrLeaveOut">drawOrLeaveOut</a>(string $image, array $options, string $signature)
+        
+                                            <p>An image that can&#039;t be drawn is left out until its file changes, rather
+than tried again, and failing, on every request.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L224" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_redrawMissing">redrawMissing</a>(array $state, array $config)
+        
+                                            <p>Looked for once per set of drawn files, so again after the cache is
+cleared, rather than on every request: a cloud disk would be asked about
+each file each time.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L240" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_logFailure">logFailure</a>(string $image, array $options,     <a href="https://www.php.net/manual/en/class.throwable.php" target="_blank" rel="noopener noreferrer">Throwable</a> $e)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L279" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_retire">retire</a>(string $image, array $entry, int $now)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L292" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array|null
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_reuse">reuse</a>(array $retired, string $image, string $signature)
+        
+                                            <p>Takes back the files drawn for an image before, if they are still kept.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L302" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_draw">draw</a>(string $image, array $options, string $signature, array|null $only = null)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L321" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_assertDrawable">assertDrawable</a>(string $image, array $options)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L393" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_logo">logo</a>(string $data)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L417" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_encodeEmail">encodeEmail</a>(string $data)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L429" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_background">background</a>(array $options)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L438" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_signature">signature</a>(string $image, array $options)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L443" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_replaced">replaced</a>(string $image)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L459" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_mirror">mirror</a>(string $image, array $entry)
+        
+                                            <p>Puts the drawn file in the image&#039;s settings, or the values they had
+before when it isn&#039;t the kind of file an upload would be.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L474" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string|null
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_contents">contents</a>(string $file)
+        
+                                            <p>A hash of the file&#039;s contents, read again only when its size or
+modification time changes.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L497" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_deletePaths">deletePaths</a>(array $paths)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L512" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_isSvg">isSvg</a>(string $file)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L521" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_config">config</a>()
+        
+                                            <p>The images set on this request, with their callables called.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L531" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+            </div>
+
+
+        <h2>Details</h2>
+
+            <div id="method-details">
+                    <div class="method-item">
+                    <h3 id="method___construct">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L82" target="_blank" rel="noopener noreferrer">
+            line 82
+        </a>
+        </div>
+        <code>                    
+    <strong>__construct</strong>(    <a href="https://laravel.com/api//Illuminate/Contracts/Container/Container.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Container\Container">Container</abbr></a> $container,     <a href="../../../Flarum/Settings/SettingsRepositoryInterface.html"><abbr title="Flarum\Settings\SettingsRepositoryInterface">SettingsRepositoryInterface</abbr></a> $settings,     <a href="https://laravel.com/api//Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a> $filesystemFactory)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://laravel.com/api//Illuminate/Contracts/Container/Container.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Container\Container">Container</abbr></a></td>
+                <td>$container</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>    <a href="../../../Flarum/Settings/SettingsRepositoryInterface.html"><abbr title="Flarum\Settings\SettingsRepositoryInterface">SettingsRepositoryInterface</abbr></a></td>
+                <td>$settings</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>    <a href="https://laravel.com/api//Illuminate/Contracts/Filesystem/Factory.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Contracts\Filesystem\Factory">Factory</abbr></a></td>
+                <td>$filesystemFactory</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_has">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L90" target="_blank" rel="noopener noreferrer">
+            line 90
+        </a>
+        </div>
+        <code>                    bool
+    <strong>has</strong>(string $image)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_owners">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L100" target="_blank" rel="noopener noreferrer">
+            line 100
+        </a>
+        </div>
+        <code>                    array
+    <strong>owners</strong>()
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td>image =&gt; title of the extension that set it</td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_urls">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L108" target="_blank" rel="noopener noreferrer">
+            line 108
+        </a>
+        </div>
+        <code>                    array
+    <strong>urls</strong>(string $image)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td>name =&gt; URL</td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_paths">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L116" target="_blank" rel="noopener noreferrer">
+            line 116
+        </a>
+        </div>
+        <code>                    array
+    <strong>paths</strong>(string $image)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td>name =&gt; path on the assets disk</td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_email">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L126" target="_blank" rel="noopener noreferrer">
+            line 126
+        </a>
+        </div>
+        <code>                    array|null
+    <strong>email</strong>(string $image)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>The email copy of a theme image, as EmailLogo resolves it.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_backgroundOf">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L137" target="_blank" rel="noopener noreferrer">
+            line 137
+        </a>
+        </div>
+        <code>                    string|null
+    <strong>backgroundOf</strong>(string $image)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_assertNotSet">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L142" target="_blank" rel="noopener noreferrer">
+            line 142
+        </a>
+        </div>
+        <code>                    void
+    <strong>assertNotSet</strong>(string $image, string $field)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$field</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_sync">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L161" target="_blank" rel="noopener noreferrer">
+            line 161
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>sync</strong>()
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_drawOrLeaveOut">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L224" target="_blank" rel="noopener noreferrer">
+            line 224
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>drawOrLeaveOut</strong>(string $image, array $options, string $signature)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>An image that can&#039;t be drawn is left out until its file changes, rather
+than tried again, and failing, on every request.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$options</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$signature</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_redrawMissing">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L240" target="_blank" rel="noopener noreferrer">
+            line 240
+        </a>
+        </div>
+        <code>            protected        void
+    <strong>redrawMissing</strong>(array $state, array $config)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>Looked for once per set of drawn files, so again after the cache is
+cleared, rather than on every request: a cloud disk would be asked about
+each file each time.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>array</td>
+                <td>$state</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$config</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_logFailure">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L279" target="_blank" rel="noopener noreferrer">
+            line 279
+        </a>
+        </div>
+        <code>            protected        void
+    <strong>logFailure</strong>(string $image, array $options,     <a href="https://www.php.net/manual/en/class.throwable.php" target="_blank" rel="noopener noreferrer">Throwable</a> $e)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$options</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.throwable.php" target="_blank" rel="noopener noreferrer">Throwable</a></td>
+                <td>$e</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_retire">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L292" target="_blank" rel="noopener noreferrer">
+            line 292
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>retire</strong>(string $image, array $entry, int $now)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$entry</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>int</td>
+                <td>$now</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_reuse">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L302" target="_blank" rel="noopener noreferrer">
+            line 302
+        </a>
+        </div>
+        <code>            protected        array|null
+    <strong>reuse</strong>(array $retired, string $image, string $signature)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>Takes back the files drawn for an image before, if they are still kept.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>array</td>
+                <td>$retired</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$signature</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_draw">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L321" target="_blank" rel="noopener noreferrer">
+            line 321
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>draw</strong>(string $image, array $options, string $signature, array|null $only = null)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$options</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$signature</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array|null</td>
+                <td>$only</td>
+                <td>the paths to write, drawn again under the same names; the others are left as they are</td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_assertDrawable">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L393" target="_blank" rel="noopener noreferrer">
+            line 393
+        </a>
+        </div>
+        <code>            protected        void
+    <strong>assertDrawable</strong>(string $image, array $options)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$options</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_logo">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L417" target="_blank" rel="noopener noreferrer">
+            line 417
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>logo</strong>(string $data)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$data</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td>contents and extension</td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_encodeEmail">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L429" target="_blank" rel="noopener noreferrer">
+            line 429
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>encodeEmail</strong>(string $data)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$data</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td>the file, and its size as &quot;WIDTHxHEIGHT&quot;</td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_background">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L438" target="_blank" rel="noopener noreferrer">
+            line 438
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>background</strong>(array $options)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>array</td>
+                <td>$options</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_signature">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L443" target="_blank" rel="noopener noreferrer">
+            line 443
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>signature</strong>(string $image, array $options)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$options</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_replaced">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L459" target="_blank" rel="noopener noreferrer">
+            line 459
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>replaced</strong>(string $image)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td>setting =&gt; its value before the theme set the image</td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_mirror">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L474" target="_blank" rel="noopener noreferrer">
+            line 474
+        </a>
+        </div>
+        <code>            protected        void
+    <strong>mirror</strong>(string $image, array $entry)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>Puts the drawn file in the image&#039;s settings, or the values they had
+before when it isn&#039;t the kind of file an upload would be.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$image</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$entry</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_contents">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L497" target="_blank" rel="noopener noreferrer">
+            line 497
+        </a>
+        </div>
+        <code>            protected        string|null
+    <strong>contents</strong>(string $file)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>A hash of the file&#039;s contents, read again only when its size or
+modification time changes.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$file</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_deletePaths">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L512" target="_blank" rel="noopener noreferrer">
+            line 512
+        </a>
+        </div>
+        <code>            protected        void
+    <strong>deletePaths</strong>(array $paths)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>array</td>
+                <td>$paths</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_isSvg">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L521" target="_blank" rel="noopener noreferrer">
+            line 521
+        </a>
+        </div>
+        <code>            protected        bool
+    <strong>isSvg</strong>(string $file)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$file</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_config">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.0/framework/core/src/Forum/Branding/ThemeImages.php#L531" target="_blank" rel="noopener noreferrer">
+            line 531
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>config</strong>()
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>The images set on this request, with their callables called.</p>                                                </div>
+                <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+            </div>
+
+    
+                </div>
+                    <div id="footer">
+        <p>Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.</p>
+        <p>Flarum API Docs created by <a href="https://github.com/datitisev">@datitisev</a>. Source code can be found on <a href="https://github.com/flarum/api-docs">GitHub</a>.</p>
+    </div>
+
+            </div>
+        </div>
+    </div>
+    </body>
+
+</html>

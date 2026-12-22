@@ -147,7 +147,7 @@ picked it up (reserved_at is set); otherwise it is pending.</p>                 
                                     </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L21" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L22" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -163,7 +163,7 @@ picked it up (reserved_at is set); otherwise it is pending.</p>                 
                                             <p>Aggregate counts across all queues on the active connection.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L26" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L27" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -179,7 +179,23 @@ picked it up (reserved_at is set); otherwise it is pending.</p>                 
                                             <p>Per-queue pending/reserved counts, keyed by queue name.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L35" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L36" target="_blank" rel="noopener noreferrer">
+        <img src="../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array|null
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_waitingSince">waitingSince</a>(int $minAge, array $exceptQueues = [])
+        
+                                            <p>A job due for at least $minAge seconds that no worker has picked up.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L62" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -194,8 +210,8 @@ picked it up (reserved_at is set); otherwise it is pending.</p>                 
                     <div class="method-item">
                     <h3 id="method___construct">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L21" target="_blank" rel="noopener noreferrer">
-            line 21
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L22" target="_blank" rel="noopener noreferrer">
+            line 22
         </a>
         </div>
         <code>                    
@@ -227,8 +243,8 @@ picked it up (reserved_at is set); otherwise it is pending.</p>                 
                     <div class="method-item">
                     <h3 id="method_totals">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L26" target="_blank" rel="noopener noreferrer">
-            line 26
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L27" target="_blank" rel="noopener noreferrer">
+            line 27
         </a>
         </div>
         <code>                    array
@@ -261,8 +277,8 @@ picked it up (reserved_at is set); otherwise it is pending.</p>                 
                     <div class="method-item">
                     <h3 id="method_queues">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L35" target="_blank" rel="noopener noreferrer">
-            line 35
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L36" target="_blank" rel="noopener noreferrer">
+            line 36
         </a>
         </div>
         <code>                    array
@@ -282,6 +298,55 @@ picked it up (reserved_at is set); otherwise it is pending.</p>                 
                     <table class="table table-condensed">
         <tr>
             <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_waitingSince">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Queue/DatabaseQueueStatsProvider.php#L62" target="_blank" rel="noopener noreferrer">
+            line 62
+        </a>
+        </div>
+        <code>                    array|null
+    <strong>waitingSince</strong>(int $minAge, array $exceptQueues = [])
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>A job due for at least $minAge seconds that no worker has picked up.</p>                    <p>Filtering by age first lets the lookup stop at the first match by id.</p>                            </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$minAge</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$exceptQueues</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array|null</td>
             <td></td>
         </tr>
     </table>

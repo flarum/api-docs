@@ -135,7 +135,10 @@ Values are therefore replaced with an opaque marker before rendering, and
 put back — HTML-escaped — afterwards. The marker is deliberately plain
 (letters and digits only) so that neither markdown parsing nor URL encoding
 alters it, and it encodes the value inline rather than in shared state, so
-that repeated or nested renders in one request cannot mix values up.</p>                    </div>
+that repeated or nested renders in one request cannot mix values up.
+
+Markers are signed because a finished message also holds text that users
+wrote, which may look like one.</p>                    </div>
     
     
             <h2>Constants</h2>
@@ -150,6 +153,13 @@ that repeated or nested renders in one request cannot mix values up.</p>        
             </tr>
                     <tr>
                 <td>SUFFIX</td>
+                <td class="last">
+                    <p><em></em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>SIGNATURE_LENGTH</td>
                 <td class="last">
                     <p><em></em></p>
                     <p></p>
@@ -172,7 +182,7 @@ that repeated or nested renders in one request cannot mix values up.</p>        
                                             <p>Replace each parameter value with a marker that survives rendering.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L38" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L48" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -188,7 +198,7 @@ that repeated or nested renders in one request cannot mix values up.</p>        
                                             <p>Put the marked values back into rendered output.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L54" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L68" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -204,7 +214,7 @@ that repeated or nested renders in one request cannot mix values up.</p>        
                                             <p>Whether rendered output still holds marked values.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L70" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L90" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -219,8 +229,8 @@ that repeated or nested renders in one request cannot mix values up.</p>        
                     <div class="method-item">
                     <h3 id="method_mark">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L38" target="_blank" rel="noopener noreferrer">
-            line 38
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L48" target="_blank" rel="noopener noreferrer">
+            line 48
         </a>
         </div>
         <code>        static            array
@@ -263,8 +273,8 @@ that repeated or nested renders in one request cannot mix values up.</p>        
                     <div class="method-item">
                     <h3 id="method_restore">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L54" target="_blank" rel="noopener noreferrer">
-            line 54
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L68" target="_blank" rel="noopener noreferrer">
+            line 68
         </a>
         </div>
         <code>        static            string
@@ -315,8 +325,8 @@ entities like `&amp;amp;` to the reader. Pass `$escape = false` for text.</p>   
                     <div class="method-item">
                     <h3 id="method_contains">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L70" target="_blank" rel="noopener noreferrer">
-            line 70
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Mail/SafeSubstitution.php#L90" target="_blank" rel="noopener noreferrer">
+            line 90
         </a>
         </div>
         <code>        static            bool

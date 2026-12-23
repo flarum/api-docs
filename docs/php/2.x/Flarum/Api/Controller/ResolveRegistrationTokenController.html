@@ -130,7 +130,8 @@
 non-sensitive fields needed to pre-populate the sign-up modal.</p>            <p>The token is accepted in the body (not the URL) so it never appears in
 server access logs, browser history, or Referer headers.
 
-Only username, email, and the list of pre-filled field names are returned.
+Only username, email, and the names of the fields the visitor can't change
+are returned. A username that can't be registered as it is isn't one of them.
 Provider name, identifier, and payload internals are NOT exposed.
 
 No authentication is required — possession of the short-lived token is
@@ -144,6 +145,23 @@ proof of authorisation.</p>                    </div>
             <div class="container-fluid underlined">
                     <div class="row">
                 <div class="col-md-2 type">
+                    
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method___construct">__construct</a>(    <a href="../../../Flarum/Api/JsonApi.html"><abbr title="Flarum\Api\JsonApi">JsonApi</abbr></a> $api)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Api/Controller/ResolveRegistrationTokenController.php#L38" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                         <abbr title="Psr\Http\Message\ResponseInterface">ResponseInterface</abbr>
                 </div>
                 <div class="col-md-6 type">
@@ -153,7 +171,7 @@ proof of authorisation.</p>                    </div>
                                     </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Api/Controller/ResolveRegistrationTokenController.php#L35" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Api/Controller/ResolveRegistrationTokenController.php#L43" target="_blank" rel="noopener noreferrer">
         <img src="../../../assets/img/code.svg" height="18" />
     </a>
 
@@ -166,10 +184,43 @@ proof of authorisation.</p>                    </div>
 
             <div id="method-details">
                     <div class="method-item">
+                    <h3 id="method___construct">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Api/Controller/ResolveRegistrationTokenController.php#L38" target="_blank" rel="noopener noreferrer">
+            line 38
+        </a>
+        </div>
+        <code>                    
+    <strong>__construct</strong>(    <a href="../../../Flarum/Api/JsonApi.html"><abbr title="Flarum\Api\JsonApi">JsonApi</abbr></a> $api)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="../../../Flarum/Api/JsonApi.html"><abbr title="Flarum\Api\JsonApi">JsonApi</abbr></a></td>
+                <td>$api</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_handle">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Api/Controller/ResolveRegistrationTokenController.php#L35" target="_blank" rel="noopener noreferrer">
-            line 35
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Api/Controller/ResolveRegistrationTokenController.php#L43" target="_blank" rel="noopener noreferrer">
+            line 43
         </a>
         </div>
         <code>                        <abbr title="Psr\Http\Message\ResponseInterface">ResponseInterface</abbr>

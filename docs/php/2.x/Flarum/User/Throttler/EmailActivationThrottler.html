@@ -126,7 +126,8 @@
 
             <div class="description">
             <p>Unactivated users can request a confirmation email,
-this throttler applies a timeout of 5 minutes between confirmation requests.</p>                                </div>
+this throttler applies a timeout of 5 minutes between confirmation requests.</p>            <p>Requests are counted per address, so that asking to change to another one
+doesn't hold back the activation email.</p>                    </div>
     
     
     
@@ -140,7 +141,7 @@ this throttler applies a timeout of 5 minutes between confirmation requests.</p>
                 <td>$timeout</td>
                 <td class="last"></td>
                 <td></td>
-                <td width="24px">    <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L23" target="_blank" rel="noopener noreferrer">
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L27" target="_blank" rel="noopener noreferrer">
         <img src="../../../assets/img/code.svg" height="18" />
     </a>
 </td>
@@ -153,6 +154,23 @@ this throttler applies a timeout of 5 minutes between confirmation requests.</p>
             <div class="container-fluid underlined">
                     <div class="row">
                 <div class="col-md-2 type">
+                    
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method___construct">__construct</a>(    <a href="https://laravel.com/api/13.x/Illuminate/Cache/RateLimiter.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Cache\RateLimiter">RateLimiter</abbr></a> $limiter)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L29" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     bool|null
                 </div>
                 <div class="col-md-6 type">
@@ -162,7 +180,41 @@ this throttler applies a timeout of 5 minutes between confirmation requests.</p>
                                     </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L25" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L34" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_recordRequest">recordRequest</a>(    <a href="../../../Flarum/User/EmailToken.html"><abbr title="Flarum\User\EmailToken">EmailToken</abbr></a> $token)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L49" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_key">key</a>(int $userId, string $email)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L58" target="_blank" rel="noopener noreferrer">
         <img src="../../../assets/img/code.svg" height="18" />
     </a>
 
@@ -175,10 +227,43 @@ this throttler applies a timeout of 5 minutes between confirmation requests.</p>
 
             <div id="method-details">
                     <div class="method-item">
+                    <h3 id="method___construct">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L29" target="_blank" rel="noopener noreferrer">
+            line 29
+        </a>
+        </div>
+        <code>                    
+    <strong>__construct</strong>(    <a href="https://laravel.com/api/13.x/Illuminate/Cache/RateLimiter.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Cache\RateLimiter">RateLimiter</abbr></a> $limiter)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://laravel.com/api/13.x/Illuminate/Cache/RateLimiter.html" target="_blank" rel="noopener noreferrer"><abbr title="Illuminate\Cache\RateLimiter">RateLimiter</abbr></a></td>
+                <td>$limiter</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method___invoke">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L25" target="_blank" rel="noopener noreferrer">
-            line 25
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L34" target="_blank" rel="noopener noreferrer">
+            line 34
         </a>
         </div>
         <code>                    bool|null
@@ -206,6 +291,95 @@ this throttler applies a timeout of 5 minutes between confirmation requests.</p>
                     <table class="table table-condensed">
         <tr>
             <td>bool|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_recordRequest">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L49" target="_blank" rel="noopener noreferrer">
+            line 49
+        </a>
+        </div>
+        <code>                    void
+    <strong>recordRequest</strong>(    <a href="../../../Flarum/User/EmailToken.html"><abbr title="Flarum\User\EmailToken">EmailToken</abbr></a> $token)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="../../../Flarum/User/EmailToken.html"><abbr title="Flarum\User\EmailToken">EmailToken</abbr></a></td>
+                <td>$token</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_key">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/EmailActivationThrottler.php#L58" target="_blank" rel="noopener noreferrer">
+            line 58
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>key</strong>(int $userId, string $email)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$userId</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$email</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
             <td></td>
         </tr>
     </table>

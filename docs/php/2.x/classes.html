@@ -1357,6 +1357,23 @@ the user a reload — without polling or a forced refresh.
             </div>
                     <div class="row">
                 <div class="col-md-6">
+                                                <a href="Flarum/Api/Middleware/RecordPasswordResetRequests.html"><abbr title="Flarum\Api\Middleware\RecordPasswordResetRequests">RecordPasswordResetRequests</abbr></a>
+                                            
+                </div>
+                <div class="col-md-5">
+                    Counts password reset requests after the handler accepts them, whichever
+controller handles the route: one it rejects (such as a failed CAPTCHA)
+sends no email.
+                </div>
+                <div class="col-md-1 text-right">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Api/Middleware/RecordPasswordResetRequests.php" target="_blank" rel="noopener noreferrer">
+        <img src="assets/img/code.svg"  />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-6">
                                                 <a href="Flarum/Api/Middleware/ThrottleApi.html"><abbr title="Flarum\Api\Middleware\ThrottleApi">ThrottleApi</abbr></a>
                                             
                 </div>
@@ -10880,8 +10897,8 @@ this throttler applies a timeout of 5 minutes between requests.
                                             
                 </div>
                 <div class="col-md-5">
-                    Logged-in users can request password reset email,
-this throttler applies a timeout of 5 minutes between password resets.
+                    Limits password reset requests from one IP address, for one email address
+and in all.
                 </div>
                 <div class="col-md-1 text-right">
                         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/User/Throttler/PasswordResetThrottler.php" target="_blank" rel="noopener noreferrer">

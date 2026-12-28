@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>apiUrl | Flarum (2.x)</title><meta name="description" content="Documentation for Flarum (2.x)"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css?cache=1798373083155"/><link rel="stylesheet" href="../assets/highlight.css?cache=1798373083155"/><script defer src="../assets/main.js?cache=1798373083155"></script><script async src="../assets/icons.js?cache=1798373083155" id="tsd-icons-script"></script><script async src="../assets/search.js?cache=1798373083155" id="tsd-search-script"></script><script async src="../assets/navigation.js?cache=1798373083155" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js?cache=1798373083155" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>loadRunPanel | Flarum (2.x)</title><meta name="description" content="Documentation for Flarum (2.x)"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css?cache=1798416493831"/><link rel="stylesheet" href="../assets/highlight.css?cache=1798416493831"/><script defer src="../assets/main.js?cache=1798416493831"></script><script async src="../assets/icons.js?cache=1798416493831" id="tsd-icons-script"></script><script async src="../assets/search.js?cache=1798416493831" id="tsd-search-script"></script><script async src="../assets/navigation.js?cache=1798416493831" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js?cache=1798416493831" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
 <div class="tsd-toolbar-contents container"><a href="../index.html" class="title">Flarum (2.x)</a>
 <div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
@@ -9,29 +9,17 @@
 <div class="tsd-page-title">
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
 <li><a href="../modules/_flarum_extension-manager.html">@flarum/extension-manager</a></li>
-<li><a href="../modules/_flarum_extension-manager.apiUrl.html">apiUrl</a></li>
-<li><a href="" aria-current="page">apiUrl</a></li></ul>
-<h1>Function apiUrl</h1></div>
+<li><a href="../modules/_flarum_extension-manager.runPanel.html">runPanel</a></li>
+<li><a href="" aria-current="page">loadRunPanel</a></li></ul>
+<h1>Function loadRunPanel</h1></div>
 <section class="tsd-panel">
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="apiurl"><span class="tsd-kind-call-signature">apiUrl</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><a href="#apiurl" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="loadrunpanel"><span class="tsd-kind-call-signature">loadRunPanel</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><a href="../modules/_flarum_extension-manager.components_RunPanel.html" class="tsd-signature-type tsd-kind-module">components/RunPanel</a><span class="tsd-signature-symbol">&gt;</span><a href="#loadrunpanel" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Where this forum's API lives.</p>
-<p>A function, with a fallback, because <code>app.forum.attribute('apiUrl')</code> — the
-expression core's own admin components use — throws a TypeError if <code>app.forum</code>
-is not populated. Every request in this extension was built on that
-expression, and every one of them ran inside a component's <code>oninit</code>. A throw
-there escapes the lifecycle hook, so the page never finishes initialising and
-whatever was on screen stays there: a loading spinner, forever, with nothing
-in the UI to say why.</p>
-<p>The fallback is not a guess. Flarum serves its API at /api on the same origin
-unless a forum is deliberately split across hosts, so a site where <code>app.forum</code>
-is momentarily absent still works rather than silently doing nothing.</p>
-</div>
-<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<h4 class="tsd-returns-title">Returns <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><a href="../modules/_flarum_extension-manager.components_RunPanel.html" class="tsd-signature-type tsd-kind-module">components/RunPanel</a><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/apiUrl.ts#L18">extensions/package-manager/js/src/admin/apiUrl.ts:18</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/runPanel.ts#L4">extensions/package-manager/js/src/admin/runPanel.ts:4</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -50,7 +38,7 @@ is momentarily absent still works rather than silently doing nothing.</p>
 <p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a> v0.28.20<br>
             <span id="generation-date"></span>
             <script>
-                window.GENERATION_DATE = 1798373084244;
+                window.GENERATION_DATE = 1798416495064;
 
                 (() => {
                     

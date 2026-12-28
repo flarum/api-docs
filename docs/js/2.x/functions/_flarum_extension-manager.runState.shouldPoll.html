@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>shouldPoll | Flarum (2.x)</title><meta name="description" content="Documentation for Flarum (2.x)"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css?cache=1798373083155"/><link rel="stylesheet" href="../assets/highlight.css?cache=1798373083155"/><script defer src="../assets/main.js?cache=1798373083155"></script><script async src="../assets/icons.js?cache=1798373083155" id="tsd-icons-script"></script><script async src="../assets/search.js?cache=1798373083155" id="tsd-search-script"></script><script async src="../assets/navigation.js?cache=1798373083155" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js?cache=1798373083155" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>shouldPoll | Flarum (2.x)</title><meta name="description" content="Documentation for Flarum (2.x)"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css?cache=1798416493831"/><link rel="stylesheet" href="../assets/highlight.css?cache=1798416493831"/><script defer src="../assets/main.js?cache=1798416493831"></script><script async src="../assets/icons.js?cache=1798416493831" id="tsd-icons-script"></script><script async src="../assets/search.js?cache=1798416493831" id="tsd-search-script"></script><script async src="../assets/navigation.js?cache=1798416493831" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js?cache=1798416493831" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
 <div class="tsd-toolbar-contents container"><a href="../index.html" class="title">Flarum (2.x)</a>
 <div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
@@ -18,15 +18,9 @@
 <div class="tsd-signature tsd-anchor-link" id="shouldpoll"><span class="tsd-kind-call-signature">shouldPoll</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">run</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_flarum_extension-manager.runState.RunLike.html" class="tsd-signature-type tsd-kind-interface">RunLike</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">polling</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#shouldpoll" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Whether the run panel should start its polling loop now.</p>
-<p>Asked on EVERY redraw, not only when the panel is created — and that
-difference is the frozen progress panel.</p>
-<p>A finished run keeps its panel on screen, and the loop stops for good once it
-sees that run is over. Pressing Update then hands the NEW run to the SAME
-component: Mithril updates it in place, <code>oncreate</code> never fires again, and
-nothing ever polled. The screen sat on &quot;Working out what changes&quot; with one
-line of log while the worker finished the whole update behind it — the
-second and every later update on a forum, never the first, which is why it
-&quot;used to work&quot;.</p>
+<p>Asked on every redraw, not only when the panel is created: a finished run
+keeps its panel, and the next run is handed to that same component, whose
+<code>oncreate</code> doesn't run again.</p>
 </div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
@@ -35,7 +29,7 @@ second and every later update on a forum, never the first, which is why it
 <li><span><span class="tsd-kind-parameter">polling</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/runState.ts#L116">extensions/package-manager/js/src/admin/runState.ts:116</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/runState.ts#L95">extensions/package-manager/js/src/admin/runState.ts:95</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -54,7 +48,7 @@ second and every later update on a forum, never the first, which is why it
 <p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a> v0.28.20<br>
             <span id="generation-date"></span>
             <script>
-                window.GENERATION_DATE = 1798373084329;
+                window.GENERATION_DATE = 1798416495084;
 
                 (() => {
                     

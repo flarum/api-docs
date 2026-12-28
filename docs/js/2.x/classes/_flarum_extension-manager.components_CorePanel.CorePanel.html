@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>CorePanel | Flarum (2.x)</title><meta name="description" content="Documentation for Flarum (2.x)"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css?cache=1798373083155"/><link rel="stylesheet" href="../assets/highlight.css?cache=1798373083155"/><script defer src="../assets/main.js?cache=1798373083155"></script><script async src="../assets/icons.js?cache=1798373083155" id="tsd-icons-script"></script><script async src="../assets/search.js?cache=1798373083155" id="tsd-search-script"></script><script async src="../assets/navigation.js?cache=1798373083155" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js?cache=1798373083155" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>CorePanel | Flarum (2.x)</title><meta name="description" content="Documentation for Flarum (2.x)"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css?cache=1798416493831"/><link rel="stylesheet" href="../assets/highlight.css?cache=1798416493831"/><script defer src="../assets/main.js?cache=1798416493831"></script><script async src="../assets/icons.js?cache=1798416493831" id="tsd-icons-script"></script><script async src="../assets/search.js?cache=1798416493831" id="tsd-search-script"></script><script async src="../assets/navigation.js?cache=1798416493831" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js?cache=1798416493831" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
 <div class="tsd-toolbar-contents container"><a href="../index.html" class="title">Flarum (2.x)</a>
 <div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
@@ -13,27 +13,19 @@
 <li><a href="" aria-current="page">CorePanel</a></li></ul>
 <h1>Class CorePanel</h1></div>
 <section class="tsd-panel tsd-comment">
-<div class="tsd-comment tsd-typography"><p>Flarum itself.</p>
-<p>Updating core is the one operation whose blast radius is the whole forum,
-so the question &quot;what would this do to my extensions&quot; is answered before
-anything is pressed, per extension, by name. Composer's answer to the same
-question is a refusal at the end of a long wait, written in package
-constraints, from which somebody has to work out which of their thirty
-extensions is the problem.</p>
-<p>The pre-flight arrives in two parts and this is not an optimisation. The
-cheap half — does the version you ALREADY have declare support — is in
-composer.lock and is instant for any number of extensions. The rest costs one
-HTTP call each: 58 of them took 28 seconds in a single request when this was
-first built, which is the very failure the extension exists to prevent.</p>
+<div class="tsd-comment tsd-typography"><p>Flarum itself: which version, and what updating it would do to each extension,
+by name, before anything is pressed.</p>
+<p>The pre-flight arrives in two parts. What composer.lock can answer is instant;
+the rest costs an HTTP call per extension, so it is asked for in batches.</p>
 </div></section>
-<section class="tsd-panel tsd-hierarchy" data-refl="53406">
+<section class="tsd-panel tsd-hierarchy" data-refl="54347">
 <h4>Hierarchy (<a href="../hierarchy.html#@flarum/extension-manager.components/CorePanel.CorePanel">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="flarum.common_Component.Component.html" class="tsd-signature-type tsd-kind-class">Component</a><span class="tsd-signature-symbol">&lt;</span><a href="../interfaces/_flarum_extension-manager.components_CorePanel._internal_.CoreAttrs.html" class="tsd-signature-type tsd-kind-interface">CoreAttrs</a><span class="tsd-signature-symbol">&gt;</span>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">CorePanel</span></li></ul></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L43">extensions/package-manager/js/src/admin/components/CorePanel.tsx:43</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L33">extensions/package-manager/js/src/admin/components/CorePanel.tsx:33</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -59,7 +51,10 @@ first built, which is the very failure the extension exists to prevent.</p>
 <a href="#blocked" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>blocked</span></a>
 <a href="#confirmnightly" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>confirm<wbr/>Nightly</span></a>
 <a href="#confirmupdate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>confirm<wbr/>Update</span></a>
+<a href="#head" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>head</span></a>
+<a href="#items" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>items</span></a>
 <a href="#load" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load</span></a>
+<a href="#nightly" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>nightly</span></a>
 <a href="#oninit" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>oninit</span></a>
 <a href="#onupdate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>onupdate</span></a>
 <a href="#packagestoupdate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>packages<wbr/>To<wbr/>Update</span></a>
@@ -88,37 +83,37 @@ first built, which is the very failure the extension exists to prevent.</p>
 <h3 class="tsd-anchor-link" id="checking"><code class="tsd-tag">Protected</code><span>checking</span><a href="#checking" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">checking</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L48">extensions/package-manager/js/src/admin/components/CorePanel.tsx:48</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L38">extensions/package-manager/js/src/admin/components/CorePanel.tsx:38</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="current"><code class="tsd-tag">Protected</code><span>current</span><a href="#current" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">current</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L45">extensions/package-manager/js/src/admin/components/CorePanel.tsx:45</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L35">extensions/package-manager/js/src/admin/components/CorePanel.tsx:35</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="failed"><code class="tsd-tag">Protected</code><span>failed</span><a href="#failed" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">failed</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L49">extensions/package-manager/js/src/admin/components/CorePanel.tsx:49</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L39">extensions/package-manager/js/src/admin/components/CorePanel.tsx:39</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="loading"><code class="tsd-tag">Protected</code><span>loading</span><a href="#loading" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">loading</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L44">extensions/package-manager/js/src/admin/components/CorePanel.tsx:44</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L34">extensions/package-manager/js/src/admin/components/CorePanel.tsx:34</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="newest"><code class="tsd-tag">Protected</code><span>newest</span><a href="#newest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">newest</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">from</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">to</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">}</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L46">extensions/package-manager/js/src/admin/components/CorePanel.tsx:46</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L36">extensions/package-manager/js/src/admin/components/CorePanel.tsx:36</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="preflight"><code class="tsd-tag">Protected</code><span>preflight</span><a href="#preflight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">preflight</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_flarum_extension-manager.types.Preflight.html" class="tsd-signature-type tsd-kind-interface">Preflight</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L47">extensions/package-manager/js/src/admin/components/CorePanel.tsx:47</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L37">extensions/package-manager/js/src/admin/components/CorePanel.tsx:37</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member tsd-is-protected">
 <h3 class="tsd-anchor-link" id="seencheck"><code class="tsd-tag">Protected</code><span>seen<wbr/>Check</span><a href="#seencheck" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">seenCheck</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L50">extensions/package-manager/js/src/admin/components/CorePanel.tsx:50</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L40">extensions/package-manager/js/src/admin/components/CorePanel.tsx:40</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -134,7 +129,7 @@ first built, which is the very failure the extension exists to prevent.</p>
 <li><span><span class="tsd-kind-parameter">verdicts</span>: <a href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" class="tsd-signature-type external" target="_blank">Record</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <a href="../interfaces/_flarum_extension-manager.types.Verdict.html" class="tsd-signature-type tsd-kind-interface">Verdict</a><span class="tsd-signature-symbol">&gt;</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L376">extensions/package-manager/js/src/admin/components/CorePanel.tsx:376</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L337">extensions/package-manager/js/src/admin/components/CorePanel.tsx:337</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="blocked"><span>blocked</span><a href="#blocked" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -143,7 +138,7 @@ first built, which is the very failure the extension exists to prevent.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L283">extensions/package-manager/js/src/admin/components/CorePanel.tsx:283</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L250">extensions/package-manager/js/src/admin/components/CorePanel.tsx:250</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="confirmnightly"><span>confirm<wbr/>Nightly</span><a href="#confirmnightly" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -152,20 +147,34 @@ first built, which is the very failure the extension exists to prevent.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L181">extensions/package-manager/js/src/admin/components/CorePanel.tsx:181</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L161">extensions/package-manager/js/src/admin/components/CorePanel.tsx:161</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="confirmupdate"><span>confirm<wbr/>Update</span><a href="#confirmupdate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="confirmupdate-1"><span class="tsd-kind-call-signature">confirmUpdate</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#confirmupdate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Asked, like the nightly build. Updating Flarum is the change whose blast
-radius is the whole forum, and it was the one button here that started
-on a single press.</p>
-</div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L152">extensions/package-manager/js/src/admin/components/CorePanel.tsx:152</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L132">extensions/package-manager/js/src/admin/components/CorePanel.tsx:132</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="head"><span>head</span><a href="#head" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="head-1"><span class="tsd-kind-call-signature">head</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Element</span><a href="#head-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Element</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L88">extensions/package-manager/js/src/admin/components/CorePanel.tsx:88</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="items"><span>items</span><a href="#items" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="items-1"><span class="tsd-kind-call-signature">items</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="flarum.common_utils_ItemList.ItemList.html" class="tsd-signature-type tsd-kind-class">ItemList</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Children</span><span class="tsd-signature-symbol">&gt;</span><a href="#items-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <a href="flarum.common_utils_ItemList.ItemList.html" class="tsd-signature-type tsd-kind-class">ItemList</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">Children</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L61">extensions/package-manager/js/src/admin/components/CorePanel.tsx:61</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="load"><span>load</span><a href="#load" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -174,7 +183,16 @@ on a single press.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L299">extensions/package-manager/js/src/admin/components/CorePanel.tsx:299</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L264">extensions/package-manager/js/src/admin/components/CorePanel.tsx:264</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="nightly"><span>nightly</span><a href="#nightly" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="nightly-1"><span class="tsd-kind-call-signature">nightly</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Element</span><a href="#nightly-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Element</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L106">extensions/package-manager/js/src/admin/components/CorePanel.tsx:106</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="oninit"><span>oninit</span><a href="#oninit" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -191,7 +209,7 @@ on a single press.</p>
 <h4 class="tsd-anchor-link" id="inherit-doc">Inherit Doc<a href="#inherit-doc" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4></div></div><aside class="tsd-sources">
 <p>Overrides <a href="flarum.common_Component.Component.html">Component</a>.<a href="flarum.common_Component.Component.html#oninit">oninit</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L52">extensions/package-manager/js/src/admin/components/CorePanel.tsx:52</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L42">extensions/package-manager/js/src/admin/components/CorePanel.tsx:42</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="onupdate"><span>onupdate</span><a href="#onupdate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -204,21 +222,19 @@ on a single press.</p>
 <h4 class="tsd-anchor-link" id="inherit-doc-1">Inherit Doc<a href="#inherit-doc-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4></div></div><aside class="tsd-sources">
 <p>Overrides <a href="flarum.common_Component.Component.html">Component</a>.<a href="flarum.common_Component.Component.html#onupdate">onupdate</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L63">extensions/package-manager/js/src/admin/components/CorePanel.tsx:63</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L49">extensions/package-manager/js/src/admin/components/CorePanel.tsx:49</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="packagestoupdate"><span>packages<wbr/>To<wbr/>Update</span><a href="#packagestoupdate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="packagestoupdate-1"><span class="tsd-kind-call-signature">packagesToUpdate</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><a href="#packagestoupdate-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>Core AND every extension that needs to move, resolved together in one
-request. Updating core alone would leave Composer refusing, because the
-extensions still on disk pin the old version — and updating them one at a
-time afterwards means a forum that is broken in between.</p>
+<div class="tsd-comment tsd-typography"><p>Core and every extension that has to move with it, resolved together:
+Composer would refuse core alone while the extensions still require the old one.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L293">extensions/package-manager/js/src/admin/components/CorePanel.tsx:293</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L258">extensions/package-manager/js/src/admin/components/CorePanel.tsx:258</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ready"><span>ready</span><a href="#ready" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -226,17 +242,12 @@ time afterwards means a forum that is broken in between.</p>
 <div class="tsd-signature tsd-anchor-link" id="ready-1"><span class="tsd-kind-call-signature">ready</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#ready-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Whether the pre-flight has answered, and nothing it found blocks the update.</p>
-<p>Not just &quot;nothing is blocked&quot;. Until the check comes back nothing is
-blocked because nothing has been checked, so the button was live from the
-moment the panel drew, and pressing it then sent core alone: no extension
-that needed to move with it, and no warning about the ones that could not.
-A pre-flight that failed to load counts as not answered. A batch of
-extensions that could not be checked does not: those rows say so, and an
-unknown is not a refusal.</p>
+<p>A pre-flight that failed to load counts as not answered. Extensions that
+could not be checked don't block: their rows say so.</p>
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L141">extensions/package-manager/js/src/admin/components/CorePanel.tsx:141</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L126">extensions/package-manager/js/src/admin/components/CorePanel.tsx:126</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="resolve"><span>resolve</span><a href="#resolve" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -252,7 +263,7 @@ unknown is not a refusal.</p>
 <li><span><span class="tsd-kind-parameter">target</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L341">extensions/package-manager/js/src/admin/components/CorePanel.tsx:341</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L306">extensions/package-manager/js/src/admin/components/CorePanel.tsx:306</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="rows"><span>rows</span><a href="#rows" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -261,7 +272,7 @@ unknown is not a refusal.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L256">extensions/package-manager/js/src/admin/components/CorePanel.tsx:256</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L224">extensions/package-manager/js/src/admin/components/CorePanel.tsx:224</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="runpreflight"><span>run<wbr/>Preflight</span><a href="#runpreflight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -274,7 +285,7 @@ unknown is not a refusal.</p>
 <li><span><span class="tsd-kind-parameter">target</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L321">extensions/package-manager/js/src/admin/components/CorePanel.tsx:321</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L286">extensions/package-manager/js/src/admin/components/CorePanel.tsx:286</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="summary"><span>summary</span><a href="#summary" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -283,7 +294,7 @@ unknown is not a refusal.</p>
 <div class="tsd-description">
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L191">extensions/package-manager/js/src/admin/components/CorePanel.tsx:191</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L171">extensions/package-manager/js/src/admin/components/CorePanel.tsx:171</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="view"><span>view</span><a href="#view" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -296,7 +307,7 @@ unknown is not a refusal.</p>
 <h4 class="tsd-anchor-link" id="inherit-doc-2">Inherit Doc<a href="#inherit-doc-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4></div></div><aside class="tsd-sources">
 <p>Overrides <a href="flarum.common_Component.Component.html">Component</a>.<a href="flarum.common_Component.Component.html#view">view</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/flarum/framework/blob/8f9e4aa9749749c7d372e579c75aafc9221b12bc/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L69">extensions/package-manager/js/src/admin/components/CorePanel.tsx:69</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/flarum/framework/blob/d07f9c0db3306504331800153db1953f76cd498c/extensions/package-manager/js/src/admin/components/CorePanel.tsx#L55">extensions/package-manager/js/src/admin/components/CorePanel.tsx:55</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -316,7 +327,7 @@ unknown is not a refusal.</p>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
 <div><a href="#checking" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>checking</span></a><a href="#current" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>current</span></a><a href="#failed" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>failed</span></a><a href="#loading" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>loading</span></a><a href="#newest" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>newest</span></a><a href="#preflight" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>preflight</span></a><a href="#seencheck" class="tsd-is-protected"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>seen<wbr/>Check</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#applyverdicts"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>apply<wbr/>Verdicts</span></a><a href="#blocked"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>blocked</span></a><a href="#confirmnightly"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>confirm<wbr/>Nightly</span></a><a href="#confirmupdate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>confirm<wbr/>Update</span></a><a href="#load"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load</span></a><a href="#oninit"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>oninit</span></a><a href="#onupdate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>onupdate</span></a><a href="#packagestoupdate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>packages<wbr/>To<wbr/>Update</span></a><a href="#ready"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>ready</span></a><a href="#resolve"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resolve</span></a><a href="#rows"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>rows</span></a><a href="#runpreflight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>run<wbr/>Preflight</span></a><a href="#summary"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>summary</span></a><a href="#view"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>view</span></a></div></details></div></details></div>
+<div><a href="#applyverdicts"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>apply<wbr/>Verdicts</span></a><a href="#blocked"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>blocked</span></a><a href="#confirmnightly"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>confirm<wbr/>Nightly</span></a><a href="#confirmupdate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>confirm<wbr/>Update</span></a><a href="#head"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>head</span></a><a href="#items"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>items</span></a><a href="#load"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load</span></a><a href="#nightly"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>nightly</span></a><a href="#oninit"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>oninit</span></a><a href="#onupdate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>onupdate</span></a><a href="#packagestoupdate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>packages<wbr/>To<wbr/>Update</span></a><a href="#ready"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>ready</span></a><a href="#resolve"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resolve</span></a><a href="#rows"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>rows</span></a><a href="#runpreflight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>run<wbr/>Preflight</span></a><a href="#summary"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>summary</span></a><a href="#view"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>view</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../modules.html">Flarum (2.x)</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
@@ -324,7 +335,7 @@ unknown is not a refusal.</p>
 <p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a> v0.28.20<br>
             <span id="generation-date"></span>
             <script>
-                window.GENERATION_DATE = 1798373084247;
+                window.GENERATION_DATE = 1798416494972;
 
                 (() => {
                     

@@ -127,7 +127,9 @@
             <div class="description">
             <p>What an image counts towards the maximum resolution: its pixels, over all of
 its frames. Read from the structure of the file without decoding it, so an
-upload can be refused before a decoder allocates memory for every frame.</p>                                </div>
+upload can be refused before a decoder allocates memory for every frame.</p>            <p>Counts the frames of GIF, WebP and BMP files. Others are taken for a single
+image, though ImageMagick decodes every page of a TIFF and layer of a PSD:
+refuse the types you don't expect by their contents, not by what the browser says.</p>                    </div>
     
     
             <h2>Constants</h2>
@@ -138,6 +140,21 @@ upload can be refused before a decoder allocates memory for every frame.</p>    
                 <td class="last">
                     <p><em>What a frame of an animation counts as at least: however small it is,
 decoding and encoding it takes memory of its own.</em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>MAX_GIF_CODE_BITS</td>
+                <td class="last">
+                    <p><em></em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>LATER_SIGNATURES</td>
+                <td class="last">
+                    <p><em>Signatures ImageMagick looks for past the start of a file. One of these can
+make it decode what starts like a GIF or JPEG as a DICOM, say.</em></p>
                     <p></p>
                 </td>
             </tr>
@@ -155,10 +172,12 @@ decoding and encoding it takes memory of its own.</em></p>
                 <div class="col-md-6 type">
                     <a href="#method_of">of</a>(string $contents)
         
-                                            <p>Null when the contents are not an image, or one without a size.</p>                </div>
+                                            <p>Null when the contents are not an image or have no size, and when decoders
+may disagree on what they are. Other damage goes unnoticed: a resolution
+doesn&#039;t mean that the image can be decoded.</p>                </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Image/ImageResolution.php#L47" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Image/ImageResolution.php#L74" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -173,8 +192,8 @@ decoding and encoding it takes memory of its own.</em></p>
                     <div class="method-item">
                     <h3 id="method_of">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Image/ImageResolution.php#L47" target="_blank" rel="noopener noreferrer">
-            line 47
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Image/ImageResolution.php#L74" target="_blank" rel="noopener noreferrer">
+            line 74
         </a>
         </div>
         <code>        static                <a href="../../Flarum/Image/ImageResolution.html"><abbr title="Flarum\Image\ImageResolution">ImageResolution</abbr></a>|null
@@ -186,7 +205,9 @@ decoding and encoding it takes memory of its own.</em></p>
     
 
                     <div class="method-description">
-                                    <p>Null when the contents are not an image, or one without a size.</p>                                                </div>
+                                    <p>Null when the contents are not an image or have no size, and when decoders
+may disagree on what they are. Other damage goes unnoticed: a resolution
+doesn&#039;t mean that the image can be decoded.</p>                                                </div>
                 <div class="tags">
                             <h4>Parameters</h4>
 

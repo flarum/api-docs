@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="index, follow, all" />
+    <title>Flarum\Formatter\Preview\Serializer | Flarum API</title>
+
+            <link rel="stylesheet" type="text/css" href="../../../assets/app.min.css">
+        <script src="../../../assets/app.min.js"></script>
+        <script src="../../../sami.js"></script>
+        <meta name="MobileOptimized" content="width">
+        <meta name="HandheldFriendly" content="true">
+        <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    
+    
+    </head>
+
+    <body id="class" data-name="class:Flarum_Formatter_Preview_Serializer" data-root-path="../../../" data-search-index-url="../../../doctum-search.json">
+            <div id="content">
+            <nav id="flarum-header" class="navbar navbar-expand-lg">
+        <h1 class="flarum-title navbar-brand"></h1>
+
+        
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+                <li class="nav-item"><a class="nav-link" href="https://flarum.org">Flarum</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://discuss.flarum.org">Forum</a></li>
+                <li class="nav-item active"><a class="nav-link" href="../../..//">PHP</a></li>
+                <li class="nav-item"><a class="nav-link" href="/js">JS</a></li>
+                <li class="nav-item"><a class="nav-link icon icon-github-circled" target="_blank" href="https://github.com/flarum/framework"></a></li>
+            </ul>
+        </div>
+    </nav>
+
+        <div>
+            <div id="left-column">
+                    <div id="control-panel">
+                    <form action="#" method="GET">
+                <select id="version-switcher" class="form-control" name="version">
+                                            <option
+                            value="/index.html"
+                            data-version="1.x" >1.x</option>
+                                            <option
+                            value="/index.html"
+                            data-version="2.x" >2.x</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.3.1" >v1.3.1</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.4.0" >v1.4.0</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.5.0" >v1.5.0</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.6.3" >v1.6.3</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.7.1" >v1.7.1</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v1.8.24" >v1.8.24</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v2.0.2" >v2.0.2</option>
+                                            <option
+                            value="/index.html"
+                            data-version="v2.1.2" selected>v2.1.2</option>
+                                    </select>
+            </form>
+                <script>
+            $('option[data-version="'+window.projectVersion+'"]').prop('selected', true);
+        </script>
+
+        <form id="search-form" action="../../../search.html" method="GET">
+            <span class="icon icon-search"></span>
+            <input name="search"
+                   id="doctum-search-auto-complete"
+                   class="typeahead form-control"
+                   type="search"
+                   placeholder="Search"
+                   spellcheck="false"
+                   autocorrect="off"
+                   autocomplete="off"
+                   autocapitalize="off">
+            <div class="auto-complete-results" id="auto-complete-results"></div>
+        </form>
+    </div>
+
+                    <div id="api-tree"></div>
+
+            </div>
+            <div id="right-column">
+                    <nav id="site-nav" class="navbar navbar-expand" role="navigation">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item"><a class="nav-link" href="../../../classes.html">Classes</a></li>
+
+                        <li class="nav-item"><a class="nav-link" href="../../../namespaces.html">Namespaces</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../../../interfaces.html">Interfaces</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../../traits.html">Traits</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../../doc-index.html">Index</a></li>
+            <li class="nav-item"><a class="nav-link" href="../../../search.html">Search</a></li>
+        </ul>
+    </nav>
+
+                <div id="page-content">
+                    
+    <div class="page-header">
+        <h1>
+            Serializer
+                
+            &nbsp;
+                <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="30" />
+    </a>
+
+        </h1>
+    </div>
+
+    <p>    class        
+    <strong>Serializer</strong></p>
+
+        
+    
+
+            <div class="description">
+            <p>Serializes TextFormatter's internal representation of a template into JavaScript that appends HTML
+to `out`, as TextFormatter's own serializer does in PHP for the server's renderer.</p>                                </div>
+    
+    
+            <h2>Constants</h2>
+
+            <table class="table table-condensed">
+                    <tr>
+                <td>OUTPUT_START</td>
+                <td class="last">
+                    <p><em>Delimit appended expressions until mergeOutput() joins them. String literals never contain
+control characters, which are always escaped.</em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>OUTPUT_END</td>
+                <td class="last">
+                    <p><em></em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>STRING_REGEXP</td>
+                <td class="last">
+                    <p><em></em></p>
+                    <p></p>
+                </td>
+            </tr>
+            </table>
+
+    
+            <h2>Properties</h2>
+
+            <table class="table table-condensed">
+                    <tr>
+                <td class="type" id="property_convertor">
+                                        protected                                            <a href="../../../Flarum/Formatter/Preview/XPathConvertor.html"><abbr title="Flarum\Formatter\Preview\XPathConvertor">XPathConvertor</abbr></a>
+                </td>
+                <td>$convertor</td>
+                <td class="last"></td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L34" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_xpath">
+                                        protected                                            <a href="https://www.php.net/manual/en/class.domxpath.php" target="_blank" rel="noopener noreferrer">DOMXPath</a>
+                </td>
+                <td>$xpath</td>
+                <td class="last"></td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L36" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_textEscaper">
+                                        protected                                        string
+                </td>
+                <td>$textEscaper</td>
+                <td class="last">The runtime function that escapes the text of rendered nodes, or an empty string where they are
+rendered as HTML.</td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L42" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_overrides">
+                                        protected                                            <abbr title="Flarum\Formatter\Preview\array&lt;string, true&gt;">array&lt;string, true&gt;</abbr>
+                </td>
+                <td>$overrides</td>
+                <td class="last">IDs of the elements that may declare the same attribute twice, as keys.</td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L49" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_isVoid">
+                                        protected                                            <abbr title="Flarum\Formatter\Preview\array&lt;string, string&gt;">array&lt;string, string&gt;</abbr>
+                </td>
+                <td>$isVoid</td>
+                <td class="last">Whether each element is void (&quot;yes&quot;, &quot;no&quot; or &quot;maybe&quot;), by ID.</td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L56" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_vars">
+                                        protected                                            <abbr title="Flarum\Formatter\Preview\array&lt;string, true&gt;">array&lt;string, true&gt;</abbr>
+                </td>
+                <td>$vars</td>
+                <td class="last">Names of the template&#039;s local variables, as keys.</td>
+                <td></td>
+                <td width="24px">    <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L63" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+</td>
+            </tr>
+            </table>
+
+    
+            <h2>Methods</h2>
+
+            <div class="container-fluid underlined">
+                    <div class="row">
+                <div class="col-md-2 type">
+                    
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method___construct">__construct</a>()
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L65" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_encodeString">encodeString</a>(string $value)
+        
+                                            <p>Slashes that could close a script element or start a comment are escaped: JsCompiler removes
+source map comments wherever they are.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L74" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serialize">serialize</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $ir)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L79" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_convertAttributeValueTemplate">convertAttributeValueTemplate</a>(string $value)
+        
+                                            <p>The value is not escaped.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L104" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_convertNodeName">convertNodeName</a>(string $name)
+        
+                                            <p>The name of an attribute or element, which can be an attribute value template.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L118" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_hasOverrides">hasOverrides</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $element)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L125" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_isExclusive">isExclusive</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $node1,     <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $node2)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L152" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_hasNumericBranch">hasNumericBranch</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $switch)
+        
+                                            <p>Whether the switch compares its key to a number: &quot;01&quot; equals 1 in XPath, but not in a
+JavaScript switch.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L168" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_branchValues">branchValues</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $case)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L179" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_isTextOnly">isTextOnly</a>()
+        
+                                            <p>Whether the nodes being serialized can only output text.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L187" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_mergeOutput">mergeOutput</a>(string $js)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L192" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_output">output</a>(string $js)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L204" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_outputLiteral">outputLiteral</a>(string $value)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L209" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_query">query</a>(string $query,     <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a>|null $context = null)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L217" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeChildren">serializeChildren</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $ir)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L225" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeTextContent">serializeTextContent</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $ir, string $escaper)
+        
+                                            <p>Serialize a node&#039;s children, whose text is escaped by the given runtime function.</p>                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L241" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeApplyTemplates">serializeApplyTemplates</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $applyTemplates)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L251" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeAttribute">serializeAttribute</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $attribute)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L260" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeCloseTag">serializeCloseTag</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $closeTag)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L278" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeComment">serializeComment</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $comment)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L306" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeCopyOfAttributes">serializeCopyOfAttributes</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $copyOfAttributes)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L317" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeElement">serializeElement</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $element)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L332" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeOutput">serializeOutput</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $output)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L365" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeSwitch">serializeSwitch</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $switch)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L382" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-6 type">
+                    <a href="#method_serializeBranchTable">serializeBranchTable</a>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $switch)
+        
+                                            <p class="no-description">No description</p>
+                                    </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-2 text-right" style="padding-right: 5px;">
+                        <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L403" target="_blank" rel="noopener noreferrer">
+        <img src="../../../assets/img/code.svg" height="18" />
+    </a>
+
+                </div>
+            </div>
+            </div>
+
+
+        <h2>Details</h2>
+
+            <div id="method-details">
+                    <div class="method-item">
+                    <h3 id="method___construct">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L65" target="_blank" rel="noopener noreferrer">
+            line 65
+        </a>
+        </div>
+        <code>                    
+    <strong>__construct</strong>()
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_encodeString">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L74" target="_blank" rel="noopener noreferrer">
+            line 74
+        </a>
+        </div>
+        <code>        static            string
+    <strong>encodeString</strong>(string $value)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>Slashes that could close a script element or start a comment are escaped: JsCompiler removes
+source map comments wherever they are.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$value</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serialize">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L79" target="_blank" rel="noopener noreferrer">
+            line 79
+        </a>
+        </div>
+        <code>                    string
+    <strong>serialize</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $ir)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$ir</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_convertAttributeValueTemplate">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L104" target="_blank" rel="noopener noreferrer">
+            line 104
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>convertAttributeValueTemplate</strong>(string $value)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>The value is not escaped.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$value</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_convertNodeName">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L118" target="_blank" rel="noopener noreferrer">
+            line 118
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>convertNodeName</strong>(string $name)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>The name of an attribute or element, which can be an attribute value template.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$name</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_hasOverrides">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L125" target="_blank" rel="noopener noreferrer">
+            line 125
+        </a>
+        </div>
+        <code>            protected        bool
+    <strong>hasOverrides</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $element)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$element</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_isExclusive">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L152" target="_blank" rel="noopener noreferrer">
+            line 152
+        </a>
+        </div>
+        <code>            protected        bool
+    <strong>isExclusive</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $node1,     <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $node2)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$node1</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$node2</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_hasNumericBranch">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L168" target="_blank" rel="noopener noreferrer">
+            line 168
+        </a>
+        </div>
+        <code>            protected        bool
+    <strong>hasNumericBranch</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $switch)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>Whether the switch compares its key to a number: &quot;01&quot; equals 1 in XPath, but not in a
+JavaScript switch.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$switch</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_branchValues">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L179" target="_blank" rel="noopener noreferrer">
+            line 179
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>branchValues</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $case)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$case</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_isTextOnly">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L187" target="_blank" rel="noopener noreferrer">
+            line 187
+        </a>
+        </div>
+        <code>            protected        bool
+    <strong>isTextOnly</strong>()
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>Whether the nodes being serialized can only output text.</p>                                                </div>
+                <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_mergeOutput">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L192" target="_blank" rel="noopener noreferrer">
+            line 192
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>mergeOutput</strong>(string $js)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$js</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_output">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L204" target="_blank" rel="noopener noreferrer">
+            line 204
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>output</strong>(string $js)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$js</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_outputLiteral">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L209" target="_blank" rel="noopener noreferrer">
+            line 209
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>outputLiteral</strong>(string $value)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$value</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_query">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L217" target="_blank" rel="noopener noreferrer">
+            line 217
+        </a>
+        </div>
+        <code>            protected        array
+    <strong>query</strong>(string $query,     <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a>|null $context = null)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$query</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a>|null</td>
+                <td>$context</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeChildren">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L225" target="_blank" rel="noopener noreferrer">
+            line 225
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeChildren</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $ir)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$ir</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeTextContent">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L241" target="_blank" rel="noopener noreferrer">
+            line 241
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeTextContent</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $ir, string $escaper)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                    <div class="method-description">
+                                    <p>Serialize a node&#039;s children, whose text is escaped by the given runtime function.</p>                                                </div>
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$ir</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$escaper</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeApplyTemplates">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L251" target="_blank" rel="noopener noreferrer">
+            line 251
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeApplyTemplates</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $applyTemplates)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$applyTemplates</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeAttribute">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L260" target="_blank" rel="noopener noreferrer">
+            line 260
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeAttribute</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $attribute)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$attribute</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeCloseTag">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L278" target="_blank" rel="noopener noreferrer">
+            line 278
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeCloseTag</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $closeTag)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$closeTag</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeComment">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L306" target="_blank" rel="noopener noreferrer">
+            line 306
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeComment</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $comment)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$comment</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeCopyOfAttributes">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L317" target="_blank" rel="noopener noreferrer">
+            line 317
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeCopyOfAttributes</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $copyOfAttributes)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$copyOfAttributes</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeElement">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L332" target="_blank" rel="noopener noreferrer">
+            line 332
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeElement</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $element)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$element</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeOutput">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L365" target="_blank" rel="noopener noreferrer">
+            line 365
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeOutput</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $output)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$output</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeSwitch">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L382" target="_blank" rel="noopener noreferrer">
+            line 382
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeSwitch</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $switch)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$switch</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_serializeBranchTable">
+        <div class="location">
+                        at         <a href="https://github.com/flarum/framework/blob/v2.1.2/framework/core/src/Formatter/Preview/Serializer.php#L403" target="_blank" rel="noopener noreferrer">
+            line 403
+        </a>
+        </div>
+        <code>            protected        string
+    <strong>serializeBranchTable</strong>(    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a> $switch)
+        </code>
+    </h3>
+    <div class="details">
+            
+    
+
+                <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>    <a href="https://www.php.net/manual/en/class.domelement.php" target="_blank" rel="noopener noreferrer">DOMElement</a></td>
+                <td>$switch</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                    </div>
+    </div>
+
+            </div>
+            </div>
+
+    
+                </div>
+                    <div id="footer">
+        <p>Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.</p>
+        <p>Flarum API Docs created by <a href="https://github.com/datitisev">@datitisev</a>. Source code can be found on <a href="https://github.com/flarum/api-docs">GitHub</a>.</p>
+    </div>
+
+            </div>
+        </div>
+    </div>
+    </body>
+
+</html>

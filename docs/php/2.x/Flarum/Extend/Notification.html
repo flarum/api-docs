@@ -177,7 +177,7 @@
                                     </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Notification.php#L63" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Notification.php#L66" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -194,7 +194,7 @@
                                     </div>
                 <div class="col-md-2"></div>
                 <div class="col-md-2 text-right" style="padding-right: 5px;">
-                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Notification.php#L70" target="_blank" rel="noopener noreferrer">
+                        <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Notification.php#L73" target="_blank" rel="noopener noreferrer">
         <img src="../../assets/img/code.svg" height="18" />
     </a>
 
@@ -311,8 +311,8 @@ This driver should implement \Flarum\Notification\Driver\NotificationDriverInter
                     <div class="method-item">
                     <h3 id="method_beforeSending">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Notification.php#L63" target="_blank" rel="noopener noreferrer">
-            line 63
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Notification.php#L66" target="_blank" rel="noopener noreferrer">
+            line 66
         </a>
         </div>
         <code>                        <a href="../../Flarum/Extend/Notification.html"><abbr title="Flarum\Extend\Notification">Notification</abbr></a>
@@ -337,7 +337,10 @@ The callback can be a closure or an invokable class, and should accept:
 - \Flarum\User\User[] $newRecipients
 
 The callable should return an array of recipients.
-- \Flarum\User\User[] $newRecipients</td>
+- \Flarum\User\User[] $newRecipients
+
+It is called again with a single recipient just before each email is
+sent, which can be long after the notification was queued.</td>
             </tr>
             </table>
 
@@ -360,8 +363,8 @@ The callable should return an array of recipients.
                     <div class="method-item">
                     <h3 id="method_extend">
         <div class="location">
-                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Notification.php#L70" target="_blank" rel="noopener noreferrer">
-            line 70
+                        at         <a href="https://github.com/flarum/framework/blob/2.x/framework/core/src/Extend/Notification.php#L73" target="_blank" rel="noopener noreferrer">
+            line 73
         </a>
         </div>
         <code>                    void
